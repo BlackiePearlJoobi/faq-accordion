@@ -1,0 +1,78 @@
+@font-face {
+  font-family: "Work Sans";
+  src: url("../src/assets/fonts/WorkSans-VariableFont_wght.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Work Sans";
+  src: url("../src/assets/fonts/WorkSans-VariableFont_wght.ttf") format("truetype");
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Work Sans";
+  max-width: 100%; /* Prevents overflow */
+  place-items: center;
+  font-size: 16px;
+}
+
+.wrapper {
+  min-height: 100svh; /* Ensures the body takes up the full viewport height */
+  padding: 0 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (min-width: 1025px) {
+  .wrapper {
+    padding: 0 auto;
+  }
+}
+@font-face {
+  font-family: "Work Sans";
+  src: url("../src/assets/fonts/WorkSans-VariableFont_wght.ttf") format("truetype");
+}
+main {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+main .heading {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+}
+main .heading h1 {
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 66px;
+  letter-spacing: 0;
+}
+main .heading p {
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 24px;
+  letter-spacing: 0;
+}
+
+footer {
+  padding: 1rem;
+}
+footer .attribution {
+  font-size: 0.875rem;
+  text-align: center;
+  margin-top: 1rem;
+  color: rgb(55, 65, 81);
+}
+footer .attribution a {
+  text-decoration: none;
+}/*# sourceMappingURL=main.css.map */

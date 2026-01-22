@@ -1,0 +1,54 @@
+@font-face {
+  font-family: "Work Sans";
+  src: url("../src/assets/fonts/WorkSans-VariableFont_wght.ttf")
+    format("truetype");
+}
+
+$font-primary: "Work Sans";
+
+@mixin text-preset-bold {
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 66px;
+  letter-spacing: 0;
+  color: $purple-950;
+}
+
+@mixin text-preset-semi-bold {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 21px;
+  letter-spacing: 0;
+  color: $purple-950;
+}
+
+@mixin text-preset-regular {
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 24px;
+  letter-spacing: 0;
+  color: $purple-600;
+}
+
+$white: #ffffff;
+$black: #000000;
+
+$purple-950: #301534;
+$purple-600: #8b6990;
+$purple-100: #f8eeff;
+
+$violet: #ad28eb;
+
+@mixin flex-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+}

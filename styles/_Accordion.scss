@@ -1,0 +1,77 @@
+@import "variables";
+
+article {
+  @include flex-col;
+  align-items: flex-start;
+  width: 100%;
+
+  button {
+    all: unset; // Removes default browser styles
+    cursor: pointer;
+    @include flex-row;
+    justify-content: space-between;
+    gap: 24px;
+    width: 100%;
+
+    // only shows the outline for keyboard users
+    &:focus-visible {
+      outline: 2px solid $violet;
+      outline-offset: 4px;
+      border-radius: 2px;
+    }
+
+    h2 {
+      @include text-preset-semi-bold;
+      font-size: 16px;
+
+      &:hover,
+      &:focus {
+        color: $violet;
+      }
+    }
+
+    img {
+      width: 30px;
+      height: 30px;
+    }
+  }
+
+  p {
+    @include text-preset-regular;
+    font-size: 14px;
+
+    max-height: 0; // makes it visually “closed”
+    overflow: hidden;
+    opacity: 0; // gives a fade‑in effect when opening
+    transform: translateY(-8px); // Moves the text slightly upward (−8px)
+    transition:
+      max-height 0.15s ease,
+      // smooth height expansion
+      opacity 0.15s ease,
+      // fade in
+      transform 0.15s ease; // slide down
+  }
+
+  &.open p {
+    max-height: 200px; // large enough to fit content
+    opacity: 1; // Animates from 0 → 1 (fade‑in)
+    transform: translateY(
+      -0
+    ); // Moves the text back to its natural position; Animates from −8px → 0px (slide‑down)
+    padding-top: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  article {
+    button {
+      h2 {
+        font-size: 18px;
+      }
+    }
+
+    p {
+      font-size: 16px;
+    }
+  }
+}
