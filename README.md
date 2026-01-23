@@ -1,5 +1,18 @@
 # FAQ Accordion
 
+## Table of contents
+
+- [Animation](#animation)
+  - [Preparation on tsx](#preparation-on-tsx)
+  - [CSS (SCSS)](#css-scss)
+- [Open/close logic for the accordion](#openclose-logic-for-the-accordion)
+  - [Goal](#goal)
+  - [Solution](#solution)
+  - [Accessibility](#accessibility)
+- [Unit tests](#unit-tests)
+  - [Parent component (App.tsx)](#parent-component-apptsx)
+  - [Child component (Accordion.tsx)](#child-component-accordiontsx)
+
 ## Animation
 
 ### Preparation on tsx
@@ -7,13 +20,20 @@
 ```tsx
 // Acordion.tsx
 {
-  isOpen && <p>{answer}</p>;
+  isOpen && <p>{answer}</p>; // This won't make animation work
 }
 ```
 
-- When you conditionally render like this, React removes the <p> from the DOM instantly, so CSS has nothing to animate.
+- If you conditionally render like this, React removes the <p> from the DOM instantly, so CSS has nothing to animate.
 
 - To animate, the element must stay in the DOM, and you animate its state, not its existence.
+
+```tsx
+// Accordion.tsx
+<article className={isOpen ? "open" : ""}>
+  <p>{answer}</p>
+</article>
+```
 
 ### CSS (SCSS)
 
@@ -57,7 +77,7 @@ p {
 
 ### Solution
 
-Instead of having each `<Accordion>` manage its own `isOpen` state, which unable them to know about each other, lift the accordion state up to the parent so that the parent knows which accordion is open.
+Instead of having each `<Accordion>` manage its own `isOpen` state, which unables them to know about each other, lift the accordion state up to the parent so that the parent knows which accordion is open.
 
 ```tsx
 // App.tsx
@@ -149,3 +169,30 @@ button {
   }
 }
 ```
+
+## Unit tests
+
+I implemented unit tests using Jest and React Testing Library.
+
+### Parent component (App.tsx)
+
+Unit tests check if
+
+- Clicking one accordion opens it
+
+- Clicking another closes the previous one
+
+- Clicking an open one closes it
+
+### Child component (Accordion.tsx)
+
+Unit tests check if
+
+- It renders the question and answer
+
+- It calls onToggle when clicked
+
+- It reflects the isOpen state via:
+  1. aria-expanded
+  2. CSS class (open)
+  3. visibility of the answer text
