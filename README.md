@@ -172,7 +172,7 @@ button {
 
 ## Unit tests
 
-I implemented unit tests using Jest and React Testing Library.
+I implemented unit tests using **Jest** and **React Testing Library**.
 
 ### Parent component (App.tsx)
 
@@ -190,9 +190,9 @@ Unit tests check if
 
 - It renders the question and answer
 
-- It calls onToggle when clicked
+- It calls `onToggle` when clicked
 
-- It reflects the isOpen state via:
-  1. aria-expanded
-  2. CSS class (open)
+- It reflects the `isOpen`state via:
+  1. `aria-expanded`
+  2. CSS class (`open`)
   3. visibility of the answer text
